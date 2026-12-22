@@ -1,0 +1,70 @@
+import {
+  siClaude,
+  siDocker,
+  siGithubactions,
+  siGraphql,
+  siHubspot,
+  siLangchain,
+  siMongodb,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siReact,
+  siStripe,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  siZapier,
+} from "simple-icons";
+import { Bot, BrainCircuit, Cloud, DatabaseZap, ShieldCheck, Webhook, type LucideIcon } from "lucide-react";
+
+const brands: Record<string, { path: string; title: string; hex: string }> = {
+  react: siReact,
+  nextjs: siNextdotjs,
+  typescript: siTypescript,
+  tailwind: siTailwindcss,
+  node: siNodedotjs,
+  postgres: siPostgresql,
+  mongodb: siMongodb,
+  graphql: siGraphql,
+  claude: siClaude,
+  langchain: siLangchain,
+  vercel: siVercel,
+  docker: siDocker,
+  githubactions: siGithubactions,
+  stripe: siStripe,
+  hubspot: siHubspot,
+  zapier: siZapier,
+};
+
+// Brands that are not in simple-icons get a neutral glyph rather than a hand-drawn logo.
+const generic: Record<string, LucideIcon> = {
+  llm: BrainCircuit,
+  vector: DatabaseZap,
+  agent: Bot,
+  cloud: Cloud,
+  webhook: Webhook,
+  shield: ShieldCheck,
+};
+
+// Brand colour for a logo, or null when it is too dark to read on the dark theme (it then inherits text colour).
+export function brandColor(name: string): string | null {
+  const hex = brands[name]?.hex;
+  if (!hex) return null;
+  const n = parseInt(hex, 16);
+  const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return lum < 70 ? null : `#${hex}`;
+}
+
+export function TechIcon({ name, className = "size-4" }: { name: string; className?: string }) {
+  const brand = brands[name];
+  if (brand) {
+    return (
+      <svg viewBox="0 0 24 24" className={`fill-current ${className}`} aria-hidden>
+        <path d={brand.path} />
+      </svg>
+    );
+  }
+  const Icon = generic[name] ?? BrainCircuit;
+  return <Icon className={className} aria-hidden />;
+}
