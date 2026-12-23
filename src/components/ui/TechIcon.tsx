@@ -1,22 +1,28 @@
 import {
   siClaude,
+  siClickup,
   siDocker,
+  siFigma,
+  siGithub,
   siGithubactions,
   siGraphql,
   siHubspot,
   siLangchain,
+  siLinear,
   siMongodb,
   siNextdotjs,
   siNodedotjs,
   siPostgresql,
+  siPostman,
   siReact,
   siStripe,
   siTailwindcss,
+  siTrello,
   siTypescript,
   siVercel,
   siZapier,
 } from "simple-icons";
-import { Bot, BrainCircuit, Cloud, DatabaseZap, ShieldCheck, Webhook, type LucideIcon } from "lucide-react";
+import { AppWindow, Bot, BrainCircuit, Cloud, DatabaseZap, FileText, Hash, Mail, ShieldCheck, Users, Webhook, type LucideIcon } from "lucide-react";
 
 const brands: Record<string, { path: string; title: string; hex: string }> = {
   react: siReact,
@@ -35,6 +41,12 @@ const brands: Record<string, { path: string; title: string; hex: string }> = {
   stripe: siStripe,
   hubspot: siHubspot,
   zapier: siZapier,
+  linear: siLinear,
+  clickup: siClickup,
+  trello: siTrello,
+  github: siGithub,
+  figma: siFigma,
+  postman: siPostman,
 };
 
 // Brands that are not in simple-icons get a neutral glyph rather than a hand-drawn logo.
@@ -45,6 +57,11 @@ const generic: Record<string, LucideIcon> = {
   cloud: Cloud,
   webhook: Webhook,
   shield: ShieldCheck,
+  email: Mail,
+  channel: Hash,
+  people: Users,
+  docs: FileText,
+  browser: AppWindow,
 };
 
 // Brand colour for a logo, or null when it is too dark to read on the dark theme (it then inherits text colour).

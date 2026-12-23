@@ -1,47 +1,59 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
-export function Accordion({ items }: { items: readonly { q: string; a: string }[] }) {
+export type QA = { q: string; short: string; a: string };
+
+// Answers stay in the HTML while closed, so search engines can read them.
+export function Accordion({ items }: { items: readonly QA[] }) {
   const [open, setOpen] = useState<number | null>(0);
+  const id = useId();
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-3">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={item.q}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : i)}
-              aria-expanded={isOpen}
-              className="group flex w-full items-center justify-between gap-6 py-6 text-left"
-            >
-              <span className={`text-lg font-medium tracking-tight transition-colors sm:text-xl ${isOpen ? "text-fg" : "text-fg/80 group-hover:text-fg"}`}>
-                {item.q}
-              </span>
-              <span
-                className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-inset transition-all duration-500 ease-out-expo ${
-                  isOpen ? "rotate-45 bg-fg text-ink-950 ring-fg" : "ring-line-strong text-fg-muted group-hover:text-fg"
-                }`}
+          <div
+            key={item.q}
+            className={`rounded-3xl border transition-colors duration-300 ${
+              isOpen ? "border-azure/40 bg-ink-900 card-shadow" : "border-line bg-ink-900/60 hover:border-line-strong hover:bg-ink-900"
+            }`}
+          >
+            <h3>
+              <button
+                type="button"
+                id={`${id}-q${i}`}
+                onClick={() => setOpen(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                aria-controls={`${id}-a${i}`}
+                className="group flex w-full items-center justify-between gap-5 rounded-3xl px-5 py-5 text-left sm:px-7"
               >
-                <Plus className="size-4" />
-              </span>
-            </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
+                <span>
+                  <span className="block text-lg font-semibold tracking-tight text-fg">{item.q}</span>
+                  <span className="mt-1 block font-sans text-[15px] leading-relaxed text-fg-muted">{item.short}</span>
+                </span>
+                <span
+                  className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300 ease-out-expo motion-reduce:transition-none ${
+                    isOpen ? "rotate-45 bg-azure text-white" : "bg-fg/[0.06] text-fg-muted group-hover:text-fg"
+                  }`}
                 >
-                  <p className="max-w-3xl pb-7 pr-12 leading-relaxed text-fg-muted">{item.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  <Plus className="size-4" />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`${id}-a${i}`}
+              role="region"
+              aria-labelledby={`${id}-q${i}`}
+              className={`grid transition-[grid-template-rows,visibility] duration-400 ease-out-expo motion-reduce:transition-none ${
+                isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="mx-5 border-t border-line pb-6 pt-4 leading-relaxed text-fg/85 sm:mx-7">{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

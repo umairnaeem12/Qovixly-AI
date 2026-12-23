@@ -1,7 +1,7 @@
 import { Check, CircleCheck, CornerDownRight, FileText, Loader2, Sparkles } from "lucide-react";
 import { TechIcon } from "@/components/ui/TechIcon";
 
-// Illustrative product UI for the capability hover previews. Figures are sample data, not client results.
+// Illustrative product UI for the capability cards. Figures are sample data, not client results.
 
 export function PreviewFrame({ title, tag, children }: { title: string; tag: string; children: React.ReactNode }) {
   return (
@@ -71,7 +71,7 @@ export function IntegrationsPreview() {
     ["200", "customer.updated", "61ms"],
   ];
   return (
-    <PreviewFrame title="Integrations" tag="3 connected">
+    <PreviewFrame title="Integrations" tag="2 live">
       <ul className="space-y-1.5">
         {apps.map((a) => (
           <li key={a.name} className="flex items-center justify-between rounded-lg border border-line bg-fg/[0.03] px-3 py-1.5">
@@ -135,7 +135,7 @@ export function AiPreview() {
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center gap-1 font-mono text-[9.5px] text-fg-dim">
+      <div className="mt-3 flex flex-wrap items-center gap-1 font-mono text-[9.5px] text-fg-dim">
         {["search_docs", "draft_reply", "policy_check"].map((step, i) => (
           <span key={step} className="flex items-center gap-1">
             {i > 0 && <span className="text-fg-dim/60">→</span>}
@@ -160,7 +160,7 @@ export function AiPreview() {
   );
 }
 
-const spark = "M0 22 L14 20 L28 21 L42 16 L56 18 L70 12 L84 14 L98 9 L112 11 L126 6 L140 8 L154 4 L168 5";
+const spark = "M0 5 L14 4 L28 8 L42 6 L56 11 L70 9 L84 14 L98 12 L112 18 L126 16 L140 21 L154 20 L168 22";
 
 export function ReliabilityPreview() {
   const stats = [

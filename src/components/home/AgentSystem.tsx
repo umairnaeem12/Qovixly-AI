@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Activity, Bug, CreditCard, Headset, Rocket, TrendingUp, type LucideIcon } from "lucide-react";
 import { LogoMark } from "@/components/brand/LogoMark";
@@ -14,34 +15,43 @@ const icons: Record<string, LucideIcon> = {
   qa: Bug,
 };
 
-// The diagram uses a 160×100 viewBox inside a 16:10 box, so SVG units and CSS percentages line up.
+// The diagram uses a 210×100 viewBox inside a 21:10 box, so SVG units and CSS percentages line up.
 const ROWS = [18, 50, 82];
 const slots = [
-  ...ROWS.map((y) => ({ x: 16, y, side: "left" as const })),
-  ...ROWS.map((y) => ({ x: 84, y, side: "right" as const })),
+  ...ROWS.map((y) => ({ x: 16.5, y, side: "left" as const })),
+  ...ROWS.map((y) => ({ x: 83.5, y, side: "right" as const })),
 ];
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const wire = (side: "left" | "right", y: number) =>
-  side === "left" ? `M62,50 C56,50 57,${y} 51,${y}` : `M98,50 C104,50 103,${y} 109,${y}`;
+  side === "left" ? `M82,50 C75,50 76,${y} 69.3,${y}` : `M128,50 C135,50 134,${y} 140.7,${y}`;
 
 export function AgentSystem() {
   const reduce = useReducedMotion();
   const { agents, orchestrator } = aiShowcase;
+  const [active, setActive] = useState(0);
+  const [hovering, setHovering] = useState(false);
+
+  // The orchestrator hands work to one agent at a time; hovering an agent takes over.
+  useEffect(() => {
+    if (reduce || hovering) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % agents.length), 2400);
+    return () => clearInterval(id);
+  }, [reduce, hovering, agents.length]);
 
   return (
     <>
-      <div className="relative mt-8 hidden aspect-[16/10] md:block">
-        <svg viewBox="0 0 160 100" className="absolute inset-0 size-full" fill="none" aria-hidden>
+      <div className="relative hidden aspect-[21/10] md:block">
+        <svg viewBox="0 0 210 100" className="absolute inset-0 size-full" fill="none" aria-hidden>
           {slots.map((s, i) => {
             const d = wire(s.side, s.y);
             return (
               <g key={i}>
                 <motion.path
                   d={d}
-                  className="stroke-cyan"
-                  strokeOpacity={0.45}
-                  strokeWidth={1}
+                  className="stroke-cyan transition-[stroke-opacity] duration-500"
+                  strokeOpacity={active === i ? 1 : 0.25}
+                  strokeWidth={1.25}
                   vectorEffect="non-scaling-stroke"
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
@@ -49,15 +59,11 @@ export function AgentSystem() {
                   transition={{ duration: 0.9, delay: 0.2 + i * 0.08, ease }}
                 />
                 {!reduce && (
-                  <circle r={0.75} className="fill-cyan">
+                  <circle r={0.9} className="fill-cyan transition-opacity duration-300" opacity={active === i ? 1 : 0}>
                     <animateMotion
-                      dur={`${2.4 + (i % 3) * 0.4}s`}
-                      begin={`${i * 0.45}s`}
+                      dur="1.2s"
                       repeatCount="indefinite"
                       path={d}
-                      keyPoints={i % 2 ? "1;0" : "0;1"}
-                      keyTimes="0;1"
-                      calcMode="linear"
                     />
                   </circle>
                 )}
@@ -91,16 +97,21 @@ export function AgentSystem() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: 0.5 + i * 0.08, ease }}
-              className="absolute w-[32%]"
+              onMouseEnter={() => {
+                setActive(i);
+                setHovering(true);
+              }}
+              onMouseLeave={() => setHovering(false)}
+              className="absolute w-[33%]"
               style={{ left: `${s.x}%`, top: `${s.y}%`, translate: "-50% -50%" }}
             >
-              <AgentCard icon={Icon} name={a.name} task={a.task} />
+              <AgentCard icon={Icon} name={a.name} task={a.task} active={active === i} />
             </motion.div>
           );
         })}
       </div>
 
-      <div className="mt-8 grid gap-2.5 sm:grid-cols-2 md:hidden">
+      <div className="grid gap-2.5 sm:grid-cols-2 md:hidden">
         {agents.map((a) => (
           <AgentCard key={a.name} icon={icons[a.icon] ?? Activity} name={a.name} task={a.task} />
         ))}
@@ -109,19 +120,16 @@ export function AgentSystem() {
   );
 }
 
-function AgentCard({ icon: Icon, name, task }: { icon: LucideIcon; name: string; task: string }) {
+function AgentCard({ icon: Icon, name, task, active = false }: { icon: LucideIcon; name: string; task: string; active?: boolean }) {
   return (
-    <div className="group rounded-xl border border-line bg-ink-900 p-3 transition-colors duration-300 hover:border-cyan/40">
+    <div className={`rounded-xl border bg-ink-900 p-3 transition-colors duration-500 ${active ? "border-cyan/60" : "border-line"}`}>
       <div className="flex items-center gap-2.5">
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-cyan/10 text-cyan">
           <Icon className="size-4" />
         </span>
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium text-fg">
-            {name}
-            <span className="size-1.5 animate-pulse-node rounded-full bg-cyan" />
-          </p>
-          <p className="text-[10.5px] leading-snug text-fg-dim">{task}</p>
+          <p className="whitespace-nowrap text-[13px] font-medium text-fg">{name}</p>
+          <p className="text-[11px] leading-snug text-fg-muted">{task}</p>
         </div>
       </div>
     </div>

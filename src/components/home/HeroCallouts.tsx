@@ -26,8 +26,10 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
     const measure = () => {
       const R = root.getBoundingClientRect();
       if (R.width < 1) return;
-      const cx = R.width / 2;
-      const cy = R.height / 2;
+      // The intro scales from the centre, so the centre is stable while it plays.
+      const L = logo.getBoundingClientRect();
+      const cx = L.left + L.width / 2 - R.left;
+      const cy = L.top + L.height / 2 - R.top;
       // offsetWidth ignores the logo's intro scale, so this is right from the first frame.
       const orbit = (logo.offsetWidth / 2) * 1.04;
       const traces = cardRefs.current.map((el, i): Trace | null => {
@@ -59,6 +61,7 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(root);
+    ro.observe(logo);
     return () => ro.disconnect();
   }, [logoRef]);
 
@@ -72,7 +75,7 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
       <motion.div
         initial={{ opacity: 0, scale: 0.72, x: i < 2 ? 110 : -110, y: i % 2 === 0 ? 60 : -60 }}
         animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-        transition={{ duration: 1, delay: 1.7 + i * 0.14, ease }}
+        transition={{ duration: 1, delay: 0.9 + i * 0.1, ease }}
         onMouseEnter={() => setActive(i)}
         onMouseLeave={() => setActive(null)}
         className={`card-shadow pointer-events-auto overflow-hidden rounded-2xl border bg-ink-900 transition-colors duration-300 ${
@@ -99,11 +102,11 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
   return (
     <div
       ref={rootRef}
-      className="pointer-events-none absolute inset-0 hidden xl:[@media(min-height:720px)]:block"
+      className="pointer-events-none absolute inset-0 hidden xl:[@media(min-height:780px)]:block"
     >
       {geo && (
         <svg className="absolute inset-0 size-full" viewBox={`0 0 ${geo.w} ${geo.h}`} fill="none" aria-hidden>
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.8 }}>
+          <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.4 }}>
             <circle
               cx={geo.cx}
               cy={geo.cy}
@@ -126,7 +129,7 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
             t ? (
               <g key={i}>
                 <path d={t.d} className="stroke-fg/10" strokeWidth={3} strokeLinecap="round" opacity={0} >
-                  <animate attributeName="opacity" to="1" begin={`${1.1 + i * 0.14}s`} dur="0.6s" fill="freeze" />
+                  <animate attributeName="opacity" to="1" begin={`${0.6 + i * 0.1}s`} dur="0.6s" fill="freeze" />
                 </path>
                 <motion.path
                   d={t.d}
@@ -136,7 +139,7 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
                   strokeOpacity={active === i ? 1 : 0.55}
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.9, delay: 1.1 + i * 0.14, ease }}
+                  transition={{ duration: 0.8, delay: 0.6 + i * 0.1, ease }}
                 />
                 <motion.circle
                   cx={t.t[0]}
@@ -146,7 +149,7 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
                   strokeWidth={1.5}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 1.05 + i * 0.14 }}
+                  transition={{ duration: 0.4, delay: 0.55 + i * 0.1 }}
                 />
                 <motion.rect
                   x={t.a[0] - 3}
@@ -157,17 +160,17 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
                   className="fill-cyan"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 1.9 + i * 0.14 }}
+                  transition={{ delay: 1.2 + i * 0.1 }}
                 />
                 {!reduce && (
                   <circle r={2.5} className="fill-cyan" opacity={0}>
-                    <animateMotion dur="2.8s" begin={`${2.8 + i * 0.7}s`} repeatCount="indefinite" path={t.d} />
+                    <animateMotion dur="2.8s" begin={`${2 + i * 0.7}s`} repeatCount="indefinite" path={t.d} />
                     <animate
                       attributeName="opacity"
                       values="0;1;1;0"
                       keyTimes="0;0.12;0.82;1"
                       dur="2.8s"
-                      begin={`${2.8 + i * 0.7}s`}
+                      begin={`${2 + i * 0.7}s`}
                       repeatCount="indefinite"
                     />
                   </circle>
@@ -179,10 +182,10 @@ export function HeroCallouts({ logoRef }: { logoRef: RefObject<HTMLDivElement | 
       )}
 
       <div className="container-page relative h-full">
-        <div className="absolute bottom-[34%] left-[clamp(1.25rem,4vw,2.5rem)] top-[13%] flex w-[18.5rem] flex-col justify-between">
+        <div className="absolute inset-y-0 left-[clamp(1.25rem,4vw,2.5rem)] flex w-[18.5rem] flex-col justify-center gap-4">
           {heroCallouts.slice(0, 2).map((c, i) => panel(c, i))}
         </div>
-        <div className="absolute bottom-[19%] right-[clamp(1.25rem,4vw,2.5rem)] top-[13%] flex w-[18.5rem] flex-col justify-between">
+        <div className="absolute inset-y-0 right-[clamp(1.25rem,4vw,2.5rem)] flex w-[18.5rem] flex-col justify-center gap-4">
           {heroCallouts.slice(2, 4).map((c, i) => panel(c, i + 2))}
         </div>
       </div>
@@ -222,7 +225,7 @@ function PanelBody({ c }: { c: Callout }) {
               className="absolute left-[12.5%] top-[5px] h-px bg-brand-gradient"
               initial={{ width: 0 }}
               animate={{ width: `${(c.active / (c.steps.length - 1)) * 75}%` }}
-              transition={{ duration: 1.2, delay: 2.5, ease }}
+              transition={{ duration: 1.2, delay: 1.6, ease }}
             />
             {c.steps.map((s, i) => (
               <li key={s} className="relative flex flex-col items-center gap-2">

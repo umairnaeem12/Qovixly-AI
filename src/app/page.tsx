@@ -3,7 +3,7 @@ import { Statement } from "@/components/home/Statement";
 import { Intro } from "@/components/home/Intro";
 import { Capabilities } from "@/components/home/Capabilities";
 import { StackGrid } from "@/components/home/StackGrid";
-import { ServicePanels } from "@/components/home/ServicePanels";
+import { ServiceExplorer } from "@/components/home/ServiceExplorer";
 import { ProcessStrip } from "@/components/home/ProcessStrip";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CTA } from "@/components/home/CTA";
@@ -17,7 +17,7 @@ export default function Home() {
       <Capabilities>
         <StackGrid />
       </Capabilities>
-      <ServicePanels />
+      <ServiceExplorer />
       <ProcessStrip />
       <Statement text={home.closing} />
       <Testimonials />

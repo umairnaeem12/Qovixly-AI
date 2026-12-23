@@ -1,8 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useEffect } from "react";
+import { markPageReady } from "@/lib/pageReady";
 
 export default function Template({ children }: { children: React.ReactNode }) {
+  useEffect(markPageReady, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}

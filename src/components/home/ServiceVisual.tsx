@@ -1,227 +1,356 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Check } from "lucide-react";
+import { CalendarCheck, Check, GitPullRequest, MessageSquareText, Rocket } from "lucide-react";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { TechIcon, brandColor } from "@/components/ui/TechIcon";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+const once = { once: true } as const;
 
 export function ServiceVisual({ kind }: { kind: "audit" | "sprint" | "integration" | "partner" }) {
   return (
-    <div className="absolute inset-0 grid place-items-center overflow-hidden">
+    <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-6 xl:p-8">
       <div className="absolute inset-0 grid-bg opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
-      {kind === "audit" && <AuditVisual />}
-      {kind === "sprint" && <SprintVisual />}
-      {kind === "integration" && <IntegrationVisual />}
-      {kind === "partner" && <PartnerVisual />}
+      <div className="relative w-full max-w-[520px] space-y-3">
+        {kind === "audit" && <AuditVisual />}
+        {kind === "sprint" && <SprintVisual />}
+        {kind === "integration" && <IntegrationVisual />}
+        {kind === "partner" && <PartnerVisual />}
+      </div>
     </div>
   );
 }
 
-const findings = [
-  { sev: "High", text: "N+1 queries on dashboard load", cls: "bg-indigo/15 text-indigo" },
-  { sev: "High", text: "Missing rate limit on public API", cls: "bg-indigo/15 text-indigo" },
-  { sev: "Med", text: "Unused bundles add 420 KB", cls: "bg-azure/15 text-azure" },
-  { sev: "Low", text: "Inconsistent error states", cls: "bg-cyan/15 text-cyan" },
+function Tile({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={once}
+      transition={{ duration: 0.6, delay, ease }}
+      className={`card-shadow rounded-2xl border border-line-strong bg-ink-900 ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Label({ children }: { children: ReactNode }) {
+  return <p className="text-[13px] font-medium text-fg">{children}</p>;
+}
+
+/* 01 Audit: a scored report and the fix list that comes out of it */
+
+const SCORE = 72;
+const areas = [
+  { name: "Architecture", v: 78 },
+  { name: "Performance", v: 58 },
+  { name: "Security", v: 66 },
+  { name: "Code quality", v: 84 },
+];
+const fixes = [
+  { text: "N+1 queries on dashboard load", est: "1 day", dot: "bg-rose-500", sev: "High" },
+  { text: "Missing rate limit on public API", est: "4 hours", dot: "bg-rose-500", sev: "High" },
+  { text: "Unused bundles add 420 KB", est: "1 day", dot: "bg-amber-500", sev: "Medium" },
+  { text: "Inconsistent error states", est: "2 days", dot: "bg-cyan", sev: "Low" },
 ];
 
 function AuditVisual() {
-  const score = 72;
-  const c = 2 * Math.PI * 34;
   return (
-    <div className="relative w-[80%] max-w-sm rounded-2xl border border-line-strong bg-ink-900 p-5">
-      <div className="flex items-center gap-5">
-        <svg viewBox="0 0 80 80" className="size-20 -rotate-90">
-          <defs>
-            <linearGradient id="audit-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#22D3EE" />
-              <stop offset="1" stopColor="#3157FF" />
-            </linearGradient>
-          </defs>
-          <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="6" />
-          <motion.circle
-            cx="40"
-            cy="40"
-            r="34"
-            fill="none"
-            stroke="url(#audit-g)"
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            initial={{ strokeDashoffset: c }}
-            whileInView={{ strokeDashoffset: c * (1 - score / 100) }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </svg>
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-dim">Health score</p>
-          <p className="text-3xl font-semibold tracking-tight">{score}<span className="text-base text-fg-dim">/100</span></p>
+    <>
+      <Tile className="grid grid-cols-[auto_1fr] items-center gap-6 p-5">
+        <div className="relative w-36">
+          <svg viewBox="0 0 120 68" className="w-full" fill="none" aria-hidden>
+            <defs>
+              <linearGradient id="audit-g" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#22D3EE" />
+                <stop offset="1" stopColor="#3157FF" />
+              </linearGradient>
+            </defs>
+            <path d="M10,62 A50,50 0 0 1 110,62" className="stroke-fg/10" strokeWidth="9" strokeLinecap="round" />
+            <motion.path
+              d="M10,62 A50,50 0 0 1 110,62"
+              stroke="url(#audit-g)"
+              strokeWidth="9"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: SCORE / 100 }}
+              viewport={once}
+              transition={{ duration: 1.2, delay: 0.2, ease }}
+            />
+          </svg>
+          <p className="absolute inset-x-0 bottom-0 text-center text-[2rem] font-semibold leading-none tracking-tight">{SCORE}</p>
+          <p className="absolute inset-x-0 -bottom-5 text-center text-[11px] text-fg-muted">Health score</p>
         </div>
-      </div>
-      <ul className="mt-5 space-y-2">
-        {findings.map((f, i) => (
-          <motion.li
-            key={f.text}
-            initial={{ opacity: 0, x: -8 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 + i * 0.1 }}
-            className="flex items-center gap-3 rounded-lg border border-line px-3 py-2 text-[13px]"
-          >
-            <span className={`w-10 rounded px-1.5 py-0.5 text-center font-mono text-[10px] ${f.cls}`}>{f.sev}</span>
-            <span className="text-fg-muted">{f.text}</span>
-          </motion.li>
-        ))}
-      </ul>
-    </div>
+        <ul className="space-y-2.5">
+          {areas.map((a, i) => (
+            <li key={a.name} className="text-[12px]">
+              <span className="flex justify-between">
+                <span className="text-fg-muted">{a.name}</span>
+                <span className="font-mono text-fg">{a.v}</span>
+              </span>
+              <span className="mt-1 block h-1 overflow-hidden rounded-full bg-fg/10">
+                <motion.span
+                  className="block h-full rounded-full bg-brand-gradient"
+                  initial={{ width: "2%" }}
+                  whileInView={{ width: `${a.v}%` }}
+                  viewport={once}
+                  transition={{ duration: 0.9, delay: 0.3 + i * 0.08, ease }}
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Tile>
+      <Tile delay={0.12} className="p-5">
+        <div className="flex items-center justify-between">
+          <Label>What to fix first</Label>
+          <span className="text-[11px] text-fg-muted">Estimate</span>
+        </div>
+        <ol className="mt-2 divide-y divide-line">
+          {fixes.map((f, i) => (
+            <motion.li
+              key={f.text}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={once}
+              transition={{ duration: 0.5, delay: 0.4 + i * 0.1, ease }}
+              className="flex items-center gap-3 py-2.5 text-[13px] last:pb-0"
+            >
+              <span className={`size-2 shrink-0 rounded-full ${f.dot}`} />
+              <span className="flex-1 text-fg">{f.text}</span>
+              <span className="hidden text-[11px] text-fg-dim xl:inline">{f.sev}</span>
+              <span className="w-14 text-right font-mono text-[11px] text-fg-muted">{f.est}</span>
+            </motion.li>
+          ))}
+        </ol>
+      </Tile>
+    </>
   );
 }
 
-const items = ["Fix duplicate invoice emails", "Polish onboarding empty states", "Add CSV export to reports", "Speed up dashboard query", "Release + handover notes"];
+/* 02 Sprint: the agreed scope on a two-week timeline, with a demo closing each week */
+
+const DAYS = 10;
+const tasks = [
+  { name: "Invoice email fix", from: 0, len: 2 },
+  { name: "Onboarding polish", from: 1, len: 4 },
+  { name: "CSV export", from: 4, len: 3 },
+  { name: "Dashboard speed", from: 6, len: 3 },
+  { name: "Release & handover", from: 8, len: 2 },
+];
 
 function SprintVisual() {
   return (
-    <div className="relative w-[78%] max-w-sm rounded-2xl border border-line-strong bg-ink-900 p-5">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-mono uppercase tracking-[0.2em] text-fg-dim">Sprint scope</span>
-        <span className="rounded-full bg-cyan/10 px-2 py-0.5 font-mono text-cyan">2 weeks</span>
-      </div>
-      <ul className="mt-4 space-y-2.5">
-        {items.map((t, i) => (
-          <li key={t} className="flex items-center gap-3 text-sm">
-            <motion.span
-              className="grid size-5 shrink-0 place-items-center rounded-md border border-line-strong"
-              initial={{ backgroundColor: "rgba(34,211,238,0)" }}
-              whileInView={{ backgroundColor: "rgba(34,211,238,1)", borderColor: "rgba(34,211,238,1)" }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 + i * 0.35, duration: 0.3 }}
-            >
-              <motion.span
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 + i * 0.35, type: "spring", stiffness: 400, damping: 20 }}
-              >
-                <Check className="size-3.5 text-ink-950" strokeWidth={3} />
-              </motion.span>
-            </motion.span>
-            <span className="text-fg-muted">{t}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-5 flex gap-1.5">
-        {["W1", "W2"].map((w, i) => (
-          <div key={w} className="flex-1">
-            <div className="h-1 overflow-hidden rounded-full bg-fg/[0.06]">
-              <motion.div
-                className="h-full bg-brand-gradient"
-                initial={{ width: "0%" }}
-                whileInView={{ width: "100%" }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 + i * 0.9, duration: 0.9, ease: "easeInOut" }}
-              />
-            </div>
-            <p className="mt-1.5 font-mono text-[10px] text-fg-dim">{w} · demo</p>
+    <>
+      <Tile className="p-5">
+        <div className="flex items-center justify-between">
+          <Label>Two-week sprint</Label>
+          <span className="rounded-full bg-cyan/10 px-2.5 py-1 text-[11px] text-cyan">Scope agreed</span>
+        </div>
+        <div className="mt-4 grid grid-cols-[8rem_1fr] gap-x-3">
+          <span />
+          <div className="grid grid-cols-2 pb-2 text-[11px] text-fg-muted">
+            <span>Week 1</span>
+            <span>Week 2</span>
           </div>
+          <ul className="space-y-3 py-1">
+            {tasks.map((t) => (
+              <li key={t.name} className="flex h-7 items-center whitespace-nowrap text-[12.5px] text-fg">
+                {t.name}
+              </li>
+            ))}
+          </ul>
+          <div className="relative py-1">
+            {[50, 100].map((x) => (
+              <span key={x} className="absolute inset-y-0 border-l border-dashed border-cyan/50" style={{ left: `${x}%` }} />
+            ))}
+            <ul className="relative space-y-3">
+              {tasks.map((t, i) => (
+                <li key={t.name} className="h-7 rounded-lg bg-fg/[0.04]">
+                  <motion.div
+                    className="flex h-full origin-left items-center justify-end rounded-lg bg-brand-gradient pr-1.5"
+                    style={{ marginLeft: `${(t.from / DAYS) * 100}%`, width: `${(t.len / DAYS) * 100}%` }}
+                    initial={{ clipPath: "inset(0 100% 0 0 round 8px)" }}
+                    whileInView={{ clipPath: "inset(0 0% 0 0 round 8px)" }}
+                    viewport={once}
+                    transition={{ duration: 0.6, delay: 0.25 + i * 0.22, ease }}
+                  >
+                    <Check className="size-3.5 text-white" strokeWidth={3} />
+                  </motion.div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Tile>
+      <div className="grid grid-cols-2 gap-3">
+        {["Week 1 demo", "Week 2 demo"].map((d, i) => (
+          <Tile key={d} delay={0.7 + i * 0.35} className="flex items-center gap-3 p-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-cyan/10 text-cyan">
+              {i === 0 ? <CalendarCheck className="size-4" /> : <Rocket className="size-4" />}
+            </span>
+            <span>
+              <Label>{d}</Label>
+              <span className="text-[11.5px] text-fg-muted">{i === 0 ? "Live on staging" : "Approved and released"}</span>
+            </span>
+          </Tile>
         ))}
       </div>
-    </div>
+    </>
   );
 }
 
-const nodes = [
-  { label: "Stripe", x: 18, y: 20 },
-  { label: "HubSpot", x: 82, y: 18 },
-  { label: "Analytics", x: 90, y: 58 },
-  { label: "Slack", x: 72, y: 86 },
-  { label: "LLM API", x: 22, y: 82 },
-  { label: "Webhooks", x: 8, y: 52 },
+/* 03 Integrations: tools wired to the product, with events arriving underneath */
+
+// Positions are in a 200x100 viewBox inside a 2:1 box, so SVG units and percentages line up.
+const tools = [
+  { icon: "stripe", label: "Stripe", x: 22, y: 18 },
+  { icon: "hubspot", label: "HubSpot", x: 22, y: 82 },
+  { icon: "zapier", label: "Zapier", x: 178, y: 18 },
+  { icon: "claude", label: "Claude", x: 178, y: 82 },
 ];
+const events = [
+  { icon: "stripe", text: "Payment received", result: "Plan upgraded" },
+  { icon: "hubspot", text: "New contact", result: "Synced to CRM" },
+  { icon: "claude", text: "Support question", result: "Reply drafted" },
+];
+
+function BrandIcon({ name, className }: { name: string; className: string }) {
+  const color = brandColor(name);
+  return (
+    <span style={color ? { color } : undefined}>
+      <TechIcon name={name} className={className} />
+    </span>
+  );
+}
 
 function IntegrationVisual() {
   return (
-    <div className="relative aspect-square w-[82%] max-w-[440px]">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
-        <defs>
-          <linearGradient id="int-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#22D3EE" />
-            <stop offset="1" stopColor="#3157FF" />
-          </linearGradient>
-        </defs>
-        {nodes.map((n, i) => (
-          <g key={n.label}>
-            <line x1="50" y1="50" x2={n.x} y2={n.y} stroke="rgba(148,163,255,0.14)" strokeWidth="0.3" />
-            <motion.line
-              x1="50"
-              y1="50"
-              x2={n.x}
-              y2={n.y}
-              stroke="url(#int-g)"
-              strokeWidth="0.6"
-              strokeLinecap="round"
-              strokeDasharray="3 60"
-              animate={{ strokeDashoffset: [63, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "linear", delay: i * 0.35 }}
-            />
-          </g>
+    <>
+      <div className="relative aspect-[2/1]">
+        <svg viewBox="0 0 200 100" className="absolute inset-0 size-full" fill="none" aria-hidden>
+          {tools.map((t, i) => {
+            const mid = (t.x + 100) / 2;
+            const d = `M${t.x},${t.y} C${mid},${t.y} ${mid},50 100,50`;
+            return (
+              <g key={t.label}>
+                <path d={d} className="stroke-line-strong" strokeWidth="0.8" />
+                <motion.path
+                  d={d}
+                  className="stroke-cyan"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                  strokeDasharray="8 120"
+                  animate={{ strokeDashoffset: [8, -120] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+        {tools.map((t, i) => (
+          <motion.div
+            key={t.label}
+            className="absolute flex w-[4.5rem] flex-col items-center gap-1.5"
+            style={{ left: `${t.x / 2}%`, top: `${t.y}%`, translate: "-50% -50%" }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={once}
+            transition={{ duration: 0.5, delay: 0.1 + i * 0.08, ease }}
+          >
+            <span className="card-shadow grid size-14 place-items-center rounded-2xl border border-line-strong bg-ink-900">
+              <BrandIcon name={t.icon} className="size-6" />
+            </span>
+            <span className="text-[11.5px] text-fg-muted">{t.label}</span>
+          </motion.div>
         ))}
-      </svg>
-      {nodes.map((n, i) => (
-        <motion.div
-          key={n.label}
-          className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-line-strong bg-ink-900 px-3 py-1.5 text-xs text-fg-muted"
-          style={{ left: `${n.x}%`, top: `${n.y}%` }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 + i * 0.08, type: "spring", stiffness: 260, damping: 20 }}
-        >
-          {n.label}
-        </motion.div>
-      ))}
-      <div className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl border border-line-strong bg-ink-900 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5)]">
-        <LogoMark className="size-14" glow />
+        <div className="absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl border border-cyan/40 bg-ink-950 shadow-[0_0_60px_-10px_rgba(34,211,238,0.5)]">
+          <LogoMark className="size-14 text-fg" />
+        </div>
       </div>
-    </div>
+      <Tile delay={0.25} className="!mt-6 divide-y divide-line px-4">
+        {events.map((e, i) => (
+          <motion.div
+            key={e.text}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={once}
+            transition={{ duration: 0.5, delay: 0.5 + i * 0.25, ease }}
+            className="flex items-center gap-3 py-3 text-[13px]"
+          >
+            <BrandIcon name={e.icon} className="size-4" />
+            <span className="flex-1 text-fg">{e.text}</span>
+            <span className="flex items-center gap-1.5 text-[12px] text-fg-muted">
+              <Check className="size-3.5 text-cyan" />
+              {e.result}
+            </span>
+          </motion.div>
+        ))}
+      </Tile>
+    </>
   );
 }
 
-const bars = [38, 52, 46, 64, 58, 72, 66, 80, 74, 86, 78, 92];
+/* 04 Partner: steady work, week after week */
+
+// One string per week, Monday to Friday, 0 (quiet) to 3 (busy).
+const weeks = [
+  "01210", "12101", "02312", "11021", "12213", "20121", "13212", "01122",
+  "21310", "12232", "03121", "22113", "11322", "23210", "12323", "21232",
+];
+const levels = ["bg-fg/[0.06]", "bg-azure/30", "bg-azure/60", "bg-cyan"];
+const rhythm = [
+  { Icon: GitPullRequest, title: "Code reviews", when: "Every pull request" },
+  { Icon: MessageSquareText, title: "Written update", when: "Every week" },
+  { Icon: CalendarCheck, title: "Planning call", when: "Every month" },
+];
 
 function PartnerVisual() {
   return (
-    <div className="relative w-[82%] max-w-md rounded-2xl border border-line-strong bg-ink-900 p-6">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-dim">Monthly engineering</p>
-          <p className="mt-1 text-sm text-fg">Capacity used vs. agreed</p>
+    <>
+      <Tile className="p-5">
+        <div className="flex items-center justify-between">
+          <Label>Work on your product</Label>
+          <span className="text-[11px] text-fg-muted">Last {weeks.length} weeks</span>
         </div>
-        <span className="rounded-full bg-cyan/10 px-2.5 py-1 font-mono text-[10px] text-cyan">On track</span>
-      </div>
-      <div className="mt-6 flex h-36 items-end gap-1.5">
-        {bars.map((b, i) => (
+        <div className="mt-4 flex gap-1.5">
+          {weeks.map((days, w) => (
+            <motion.div
+              key={w}
+              className="flex-1 space-y-1.5"
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={once}
+              transition={{ duration: 0.4, delay: 0.15 + w * 0.045, ease }}
+            >
+              {[...days].map((level, d) => (
+                <span key={d} className={`block aspect-square rounded-[4px] ${levels[Number(level)]}`} />
+              ))}
+            </motion.div>
+          ))}
+        </div>
+      </Tile>
+      <Tile delay={0.2} className="divide-y divide-line px-5">
+        {rhythm.map(({ Icon, title, when }, i) => (
           <motion.div
-            key={i}
-            className="flex-1 rounded-t-md bg-gradient-to-t from-azure/40 to-cyan"
-            initial={{ height: "6%" }}
-            whileInView={{ height: `${b}%` }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 + i * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{ opacity: 0.35 + (i / bars.length) * 0.65 }}
-          />
+            key={title}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={once}
+            transition={{ duration: 0.5, delay: 0.45 + i * 0.12, ease }}
+            className="flex items-center gap-3 py-3"
+          >
+            <span className="grid size-8 place-items-center rounded-lg bg-cyan/10 text-cyan">
+              <Icon className="size-4" />
+            </span>
+            <span className="flex-1 text-[13px] font-medium text-fg">{title}</span>
+            <span className="text-[12px] text-fg-muted">{when}</span>
+          </motion.div>
         ))}
-      </div>
-      <div className="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-5 text-center">
-        {[
-          ["1 day", "Response window"],
-          ["Weekly", "Written update"],
-          ["Monthly", "Planning call"],
-        ].map(([v, l]) => (
-          <div key={l}>
-            <p className="text-sm font-medium text-fg">{v}</p>
-            <p className="mt-0.5 text-[11px] text-fg-dim">{l}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+      </Tile>
+    </>
   );
 }

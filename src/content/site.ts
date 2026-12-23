@@ -16,8 +16,8 @@ export const site = {
   timezone: "PKT (UTC+5), overlapping EU hours and US mornings",
   responseTime: "within one business day",
   availability: "Booking sprints for Q1 2027",
-  // Your plan says to publish prices only after validating them. Flip this when ready.
-  showPrices: false,
+  // Shows starting prices on the Services page. Set to false to show how each service is billed instead.
+  showPrices: true,
 } as const;
 
 export const home = {
@@ -268,11 +268,30 @@ export const reasons = [
   { title: "Honest about limits", body: "If something isn't a fit, we tell you upfront." },
 ] as const;
 
-export const terms = [
-  { label: "Payment", value: "30% to start · 40% at a milestone · 30% before handover" },
-  { label: "Ownership", value: "You own the code and IP. Access removed when work ends." },
-  { label: "Agreement", value: "Signed scope with exclusions and a change-request process" },
-] as const;
+export const terms = {
+  payment: {
+    label: "Payment",
+    title: "Pay in three parts, as work lands.",
+    split: [
+      { share: 30, when: "To start" },
+      { share: 40, when: "At a milestone" },
+      { share: 30, when: "Before handover" },
+    ],
+    note: "Retainers are billed monthly instead.",
+  },
+  ownership: {
+    label: "Ownership",
+    title: "What we build belongs to you.",
+    items: ["You own the code", "You own the IP", "You control access"],
+    note: "Our access is removed when the work ends.",
+  },
+  agreement: {
+    label: "Agreement",
+    title: "Signed before work starts.",
+    items: ["Written scope", "Clear exclusions", "Change-request process"],
+    note: "New requests are agreed before we build.",
+  },
+} as const;
 
 export const processStages = [
   { n: "01", title: "Onboarding", activity: "Agreement, access, contacts and communication rules.", output: "Kickoff notes & access checklist" },
@@ -292,30 +311,37 @@ export const notList = [
   "An AI-only agency. AI is one capability, not the whole pitch.",
 ] as const;
 
+// `short` always shows under the question; `a` continues from it when opened.
 export const faqs = [
   {
     q: "Who do you work with?",
-    a: "Early-stage B2B SaaS teams with a live product and real users, who need more engineering capacity or a specific feature built.",
+    short: "Early-stage B2B SaaS teams with a live product.",
+    a: "You have real users and need more engineering capacity, or a specific feature built.",
   },
   {
     q: "How do we get started?",
-    a: "Book a free 30-minute call. If it's a fit, we start with a technical audit or a small, fixed-scope sprint, so you can see how we work before committing to more.",
+    short: "With a free 30-minute call.",
+    a: "If it's a fit, we start with a technical audit or a small, fixed-scope sprint, so you can see how we work before committing to more.",
   },
   {
     q: "How does pricing work?",
-    a: "Fixed price per milestone when the scope is clear, a short paid discovery when it isn't. Retainers are billed monthly with agreed capacity.",
+    short: "Fixed price per milestone, or a monthly retainer.",
+    a: "When the scope is clear, each milestone has a fixed price. When it isn't, we begin with a short paid discovery. Retainers are billed monthly with agreed capacity.",
   },
   {
     q: "Who owns the code?",
-    a: "You do. IP, confidentiality and access are agreed in writing before work starts.",
+    short: "You do.",
+    a: "IP, confidentiality and access are agreed in writing before work starts.",
   },
   {
     q: "What time zone are you in?",
-    a: "Pakistan (UTC+5), which overlaps with EU working hours and US mornings. Response times are agreed upfront.",
+    short: "Pakistan (UTC+5).",
+    a: "That overlaps with EU working hours and US mornings. Response times are agreed upfront.",
   },
   {
     q: "Do you take idea-stage projects or full rebuilds?",
-    a: "Not as a first step. We improve and extend products that already exist, and only recommend a rebuild after a proper audit.",
+    short: "Not as a first step.",
+    a: "We improve and extend products that already exist, and only recommend a rebuild after a proper audit.",
   },
 ] as const;
 

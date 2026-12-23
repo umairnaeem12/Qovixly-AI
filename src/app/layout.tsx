@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Michroma, Sora } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { PageLoader } from "@/components/layout/PageLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/site";
@@ -45,9 +46,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{".page-loader{display:none}"}</style>
+        </noscript>
       </head>
       <body className="min-h-dvh overflow-x-clip">
         <MotionProvider>
+          <PageLoader />
           <a
             href="#main"
             className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-fg px-4 py-2 text-sm text-ink-950 focus:translate-y-0"
