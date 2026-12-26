@@ -9,6 +9,8 @@ type Props = {
   glow?: boolean;
   // Ring and inner arcs sway gently in opposite directions; the </> core stays still.
   orbit?: boolean;
+  // Pulses of light run along the slash, brackets and tail.
+  flow?: boolean;
 };
 
 // Vector redraw of the Qovixly mark: a circuit ring around a "</>" with a Q tail.
@@ -28,6 +30,14 @@ const brackets = [
 const tail = ["M79.5 77.5 L117.5 112.5 L100.5 112.5 L71 85.5 Z", "M95.5 84 L85 94.5"];
 const slash = "M78.8 9.4 L41.2 107.2";
 
+// Pulses leave the slash first, then run through the brackets and out of the tail.
+const flows = [
+  { d: slash, delay: 1.8 },
+  { d: brackets[0], delay: 2.5 },
+  { d: brackets[1], delay: 2.5 },
+  { d: tail[0], delay: 3.2 },
+];
+
 const nodes = [
   { cx: 7.8, cy: 38.9, r: 2.6 },
   { cx: 112.2, cy: 38.4, r: 2.6 },
@@ -37,7 +47,7 @@ const nodes = [
   { cx: 73.5, cy: 107, r: 2 },
 ];
 
-export function LogoMark({ className, animate = false, glow = false, orbit = false }: Props) {
+export function LogoMark({ className, animate = false, glow = false, orbit = false, flow = false }: Props) {
   const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
   const draw = animate && !reduce;
@@ -97,6 +107,13 @@ export function LogoMark({ className, animate = false, glow = false, orbit = fal
         {brackets.map((d, i) => path(d, i + 1, { strokeWidth: 3 }))}
         {tail.map((d, i) => path(d, i + 3, { strokeWidth: 3.4 }))}
         {path(slash, 0, { strokeWidth: 4 })}
+        {flow &&
+          flows.map((f) => (
+            <g key={f.d}>
+              <path d={f.d} pathLength={1} className="qx-flow" style={{ animationDelay: `${f.delay}s` }} stroke="#22D3EE" strokeWidth={4} />
+              <path d={f.d} pathLength={1} className="qx-flow" style={{ animationDelay: `${f.delay}s` }} stroke="#CFF7FF" strokeWidth={1.6} />
+            </g>
+          ))}
         <circle cx="81.1" cy="3.3" r="3.2" strokeWidth="2.4" />
         <circle cx="38.9" cy="113.3" r="3.2" strokeWidth="2.4" />
       </g>

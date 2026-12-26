@@ -6,9 +6,9 @@ export const site = {
   tagline: "SaaS Product Engineering Partner",
   description:
     "Qovixly AI helps early-stage B2B SaaS teams ship features, integrations and AI, through fixed-scope sprints with weekly updates.",
-  // TODO: replace with your real domain, inbox and booking link before launch.
-  url: "https://qovixly.ai",
-  email: "hello@qovixly.ai",
+  // TODO: set up this inbox and replace the booking link before launch.
+  url: "https://www.qovixlyai.com",
+  email: "hello@qovixlyai.com",
   bookingUrl: "https://cal.com/qovixly/discovery",
   linkedin: "https://www.linkedin.com/company/qovixly",
   github: "https://github.com/qovixly",
@@ -55,7 +55,7 @@ export const home = {
     {
       name: "Product engineering",
       text: "New modules, dashboards, APIs and the UX polish your customers notice.",
-      tags: ["React", "Next.js", "TypeScript", "Node.js"],
+      tags: ["React", "Next.js", "TypeScript", "Node.js", "PHP", "Laravel", "Python", "MySQL", "PostgreSQL", "Supabase", "AI features"],
       preview: "product",
     },
     {
@@ -109,13 +109,24 @@ export const stackGroups: { name: string; text: string; items: { label: string; 
     ],
   },
   {
-    name: "Backend & data",
-    text: "APIs and data models built to scale with your customers.",
+    name: "Backend",
+    text: "Secure, well-tested APIs that scale with your customers.",
     items: [
       { label: "Node.js", icon: "node" },
-      { label: "PostgreSQL", icon: "postgres" },
-      { label: "MongoDB", icon: "mongodb" },
+      { label: "Python", icon: "python" },
+      { label: "PHP", icon: "php" },
+      { label: "Laravel", icon: "laravel" },
       { label: "GraphQL", icon: "graphql" },
+    ],
+  },
+  {
+    name: "Databases",
+    text: "Data models designed for speed, integrity and growth.",
+    items: [
+      { label: "PostgreSQL", icon: "postgres" },
+      { label: "MySQL", icon: "mysql" },
+      { label: "MongoDB", icon: "mongodb" },
+      { label: "Supabase", icon: "supabase" },
     ],
   },
   {
@@ -130,7 +141,7 @@ export const stackGroups: { name: string; text: string; items: { label: string; 
   },
   {
     name: "Integrations",
-    text: "The payment, CRM and automation tools your customers rely on.",
+    text: "Payments, CRM and automation your customers rely on.",
     items: [
       { label: "Stripe", icon: "stripe" },
       { label: "HubSpot", icon: "hubspot" },
@@ -389,16 +400,8 @@ export const engagements = [
 // Add genuine, permitted quotes here. The section stays hidden until this has entries.
 export const testimonials: { quote: string; name: string; role: string; company: string }[] = [];
 
-export const founder = {
-  // TODO: add your name, photo and LinkedIn before launch.
-  name: "Founder",
-  role: "Founder & Lead Engineer",
-  bio: "Full-stack product engineer working across React, Next.js, Node.js, PostgreSQL, MongoDB and AI agents. Qovixly AI exists because SaaS founders don't need another do-everything agency. They need a dependable engineering partner who communicates clearly and ships what was agreed.",
-  skills: ["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "AI Agents"],
-};
-
 export const team = [
-  { stage: "Now", title: "Founder-led", body: "You talk directly to the person doing the work." },
+  { stage: "Now", title: "Direct access", body: "You talk directly to the person doing the work." },
   { stage: "Bench", title: "Vetted specialists", body: "Design, QA and DevOps experts added only when a project needs them." },
   { stage: "Next", title: "Delivery pods", body: "Small teams grown from recurring work, never ahead of it." },
 ] as const;

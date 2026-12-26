@@ -1,18 +1,18 @@
 export type ThemePref = "light" | "dark" | "system";
 
-// New key so choices saved under the old dark default are dropped and everyone starts on light.
+// Only written when a visitor picks a theme. Without a saved choice the site is dark.
 export const THEME_KEY = "qx-theme";
 const EVENT = "qovixly-theme";
 
 // Runs in <head> before first paint, so the page never flashes the wrong theme.
-export const themeScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"light";var d=p==="dark"||(p!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()`;
+export const themeScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"dark";var d=p==="dark"||(p!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()`;
 
 export function readPref(): ThemePref {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return v === "dark" || v === "system" ? v : "light";
+    return v === "light" || v === "system" ? v : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 

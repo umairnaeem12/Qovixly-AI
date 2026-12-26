@@ -47,6 +47,11 @@ export async function POST(request: Request) {
   // Set RESEND_API_KEY (and optionally CONTACT_TO) in your hosting env to deliver briefs by email.
   const key = process.env.RESEND_API_KEY;
   if (!key) {
+    // On the live site a fake success would lose the lead.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[contact] RESEND_API_KEY is not set, brief not delivered");
+      return Response.json({ error: `Couldn't send right now. Please email ${site.email}.` }, { status: 503 });
+    }
     console.info("[contact] New brief (no RESEND_API_KEY set, logging only)\n" + text);
     return Response.json({ ok: true });
   }
@@ -55,7 +60,7 @@ export async function POST(request: Request) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM ?? `Qovixly Website <noreply@${new URL(site.url).hostname}>`,
+      from: process.env.CONTACT_FROM ?? `Qovixly Website <noreply@${new URL(site.url).hostname.replace(/^www\./, "")}>`,
       to: process.env.CONTACT_TO ?? site.email,
       reply_to: email,
       subject: `New project brief from ${name}${body.company ? ` (${body.company})` : ""}`,
