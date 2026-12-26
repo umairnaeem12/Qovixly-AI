@@ -40,6 +40,7 @@
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-pulse-node: pulse-node 2.4s ease-in-out infinite;
   --animate-glow: glow 7s ease-in-out infinite;
+  --animate-comet: spin 14s linear infinite;
   --animate-sway: sway 9s ease-in-out infinite alternate;
   --animate-sway-rev: sway-rev 7s ease-in-out infinite alternate;
   --animate-nudge: nudge 2.2s ease-in-out infinite;
@@ -54,12 +55,12 @@
     50% { opacity: 0.9; transform: scale(1.06); }
   }
   @keyframes sway {
-    from { transform: rotate(-8deg); }
-    to { transform: rotate(8deg); }
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
   }
   @keyframes sway-rev {
-    from { transform: rotate(6deg); }
-    to { transform: rotate(-6deg); }
+    from { transform: rotate(4deg); }
+    to { transform: rotate(-4deg); }
   }
   @keyframes nudge {
     0%, 100% { transform: translateY(0); }
@@ -75,7 +76,7 @@
   }
 }
 
-/* Light is the base; dark overrides. The inline script in layout.tsx sets data-theme before paint. */
+/* Light values are the base and dark overrides them, but visitors get dark by default (lib/theme.ts). The inline script in layout.tsx sets data-theme before paint. */
 :root {
   --ink-950: #ffffff;
   --ink-900: #fbfcfe;
@@ -181,6 +182,25 @@
 .qx-orbit {
   transform-box: view-box;
   transform-origin: 60px 59px;
+}
+
+/* Light travelling along the logo strokes. Paths using it set pathLength={1}. Hidden at rest, so reduced motion shows nothing. */
+.qx-flow {
+  opacity: 0;
+  stroke-dasharray: 0.16 1.2;
+  animation: qx-flow 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes qx-flow {
+  0% { stroke-dashoffset: 0.16; opacity: 0; }
+  10% { opacity: 1; }
+  50% { opacity: 1; }
+  60%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+/* A ring with two opposite tails that fade out, for the comets around the hero logo. */
+.qx-comets {
+  background: conic-gradient(transparent 25%, var(--color-cyan) 50%, transparent 50% 75%, var(--color-azure));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
 }
 
 /* Page loader: strokes draw in. 204 is longer than any path in the mark. */

@@ -51,15 +51,23 @@ export function StackGrid() {
 
       {/* The 1px gaps show the line colour through as dividers */}
       <BlurIn delay={0.08} className="mt-4 overflow-hidden rounded-3xl border border-line bg-line">
-        <div className="grid gap-px sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-px sm:grid-cols-2 xl:grid-cols-5">
           {stackGroups.map((g) => (
-            <article key={g.name} className="flex flex-col bg-ink-900 p-6">
-              <h4 className="text-[15px] font-semibold tracking-tight">{g.name}</h4>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{g.text}</p>
-              <ul className="mt-auto grid grid-cols-2 gap-x-2 gap-y-3 pt-5">
+            // Subgrid keeps every tool list starting on the same line, however long the intro runs.
+            <article
+              key={g.name}
+              className="group/stack row-span-2 grid grid-rows-subgrid gap-y-5 bg-ink-900 p-5 sm:p-6 sm:max-xl:last:odd:col-span-2"
+            >
+              <div>
+                <h4 className="text-base font-semibold tracking-tight">{g.name}</h4>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{g.text}</p>
+              </div>
+              <ul className="grid grid-cols-2 content-start gap-x-2 gap-y-2.5 border-t border-line pt-5 sm:max-xl:group-last/stack:group-odd/stack:grid-cols-4 xl:grid-cols-1">
                 {g.items.map((it) => (
-                  <li key={it.label} className="flex items-center gap-2.5 whitespace-nowrap text-[12.5px] text-fg">
-                    <ToolIcon name={it.icon} fallback="text-fg" className="size-[18px] shrink-0" />
+                  <li key={it.label} className="flex items-center gap-2.5 whitespace-nowrap text-[13px] sm:gap-3 font-medium text-fg">
+                    <span className="grid size-8 shrink-0 sm:size-9 place-items-center rounded-lg border border-line bg-ink-950">
+                      <ToolIcon name={it.icon} fallback="text-fg" className="size-5" />
+                    </span>
                     {it.label}
                   </li>
                 ))}

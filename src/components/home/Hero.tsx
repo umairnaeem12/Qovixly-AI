@@ -57,8 +57,14 @@ export function Hero() {
             transition={{ duration: 1.2, delay: 0.2, ease }}
             className="relative aspect-square h-[80%] max-h-[440px] max-w-[72vw]"
           >
-            <div className="absolute inset-[-25%] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.32),rgba(49,87,255,0.16)_55%,transparent)]" />
-            <LogoMark animate orbit className="relative size-full text-fg" />
+            <div className="absolute inset-[-25%] animate-glow rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.32),rgba(49,87,255,0.16)_55%,transparent)]" />
+            {/* Sits on the dotted ring drawn by HeroCallouts (1.04 x the logo radius) */}
+            <div className="absolute inset-[-2%] animate-comet motion-reduce:hidden" aria-hidden>
+              <div className="qx-comets size-full rounded-full" />
+              <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-azure shadow-[0_0_14px_3px_var(--color-azure)]" />
+              <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-cyan shadow-[0_0_14px_3px_var(--color-cyan)]" />
+            </div>
+            <LogoMark animate orbit flow className="relative size-full text-fg" />
           </motion.div>
         </div>
         <HeroCallouts logoRef={logoRef} />
