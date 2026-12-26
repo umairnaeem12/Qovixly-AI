@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { Fragment, useRef, type CSSProperties } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 import { services, site, type Service } from "@/content/site";
@@ -20,6 +20,7 @@ const HOLD = 40; // svh each card rests in place before the next one starts to c
 
 // Stacking cards on /services: each pins in place and the next slides over it while the ones underneath
 // shrink and dim. All of it is tied to scroll position, so it stays smooth in both directions.
+// Below lg the visual is hidden and a full-height card would be half empty, so the cards are a plain list there.
 export function ServicePanels() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -29,21 +30,18 @@ export function ServicePanels() {
     <section className="relative">
       <div ref={ref} className="relative">
         {services.map((s, i) => (
-          <span
-            key={s.slug}
-            id={s.slug}
-            aria-hidden
-            className="absolute left-0 -scroll-mt-24"
-            style={{ top: `${i * (100 + HOLD)}svh` }}
-          />
-        ))}
-        {services.map((s, i) => (
-          <Card key={s.slug} service={s} i={i} n={n} progress={scrollYProgress} />
+          <Fragment key={s.slug}>
+            {/* Link target. A pinned card has no fixed position to scroll to, so this marks where it starts. */}
+            <span id={s.slug} aria-hidden className={`relative block lg:-scroll-mt-24 ${i > 0 ? "lg:top-(--hold)" : ""}`} style={vars(i)} />
+            <Card service={s} i={i} n={n} progress={scrollYProgress} />
+          </Fragment>
         ))}
       </div>
     </section>
   );
 }
+
+const vars = (i: number) => ({ "--hold": `${HOLD}svh`, "--peek": `${i * PEEK}px` }) as CSSProperties;
 
 type CardProps = { service: Service; i: number; n: number; progress: MotionValue<number> };
 
@@ -59,12 +57,12 @@ function Card({ service, i, n, progress }: CardProps) {
 
   return (
     // Top margin, since a bottom margin would unpin the card early at the end of the stack.
-    <div className="sticky top-0 h-[100svh] pb-4 pt-20 sm:pb-6 sm:pt-24" style={i > 0 ? { marginTop: `${HOLD}svh` } : undefined}>
-      <div className="container-page h-full" style={{ paddingTop: i * PEEK }}>
+    <div className={`pb-4 lg:sticky lg:top-0 lg:h-[100svh] lg:pb-6 lg:pt-24 ${i > 0 ? "lg:mt-(--hold)" : ""}`} style={vars(i)}>
+      <div className="container-page h-full lg:pt-(--peek)">
         {/* will-change keeps each card on its own layer; without it every scroll frame repaints the whole card */}
         <motion.article
           style={{ scale, willChange: "transform" }}
-          className={`relative h-full origin-top overflow-hidden rounded-[28px] border border-line-strong text-fg shadow-[0_-20px_50px_-30px_rgba(16,28,70,0.22)] dark:border-white/10 dark:shadow-[0_-24px_60px_-30px_rgba(0,0,0,0.6)] sm:rounded-[36px] ${tones[i % tones.length]}`}
+          className={`relative h-full origin-top max-lg:transform-none! overflow-hidden rounded-[28px] border border-line-strong text-fg shadow-[0_-20px_50px_-30px_rgba(16,28,70,0.22)] dark:border-white/10 dark:shadow-[0_-24px_60px_-30px_rgba(0,0,0,0.6)] sm:rounded-[36px] ${tones[i % tones.length]}`}
         >
           <div className="relative grid h-full gap-10 p-5 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
             <div className="flex min-h-0 flex-col">
@@ -113,7 +111,7 @@ function Card({ service, i, n, progress }: CardProps) {
           </div>
 
           {/* Darkens as the next card slides over */}
-          <motion.div aria-hidden style={{ opacity: dim, willChange: "opacity" }} className="pointer-events-none absolute inset-0 bg-[#0a1122]/25 dark:bg-black" />
+          <motion.div aria-hidden style={{ opacity: dim, willChange: "opacity" }} className="pointer-events-none absolute inset-0 max-lg:hidden bg-[#0a1122]/25 dark:bg-black" />
         </motion.article>
       </div>
     </div>
