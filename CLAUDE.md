@@ -31,7 +31,7 @@ Marketing site for Qovixly AI, a B2B SaaS engineering agency. Next.js 16 App Rou
 - `studio.locations[].status` stays `"planned"` until the company is registered there.
 - Order matters in places: `heroCallouts` reads `services[0..3]`, and the Services page shows `faqs.slice(1, 5)`.
 - String keys such as `icon` and `preview` are resolved by the consuming component. A new tech logo must be registered in `src/components/ui/TechIcon.tsx`, otherwise it silently falls back to a generic glyph.
-- `TODO` comments mark the inbox to set up and the placeholder booking link to replace before launch.
+- `TODO` comments mark what is still missing, such as the WhatsApp number behind `site.bookingUrl`.
 
 ### Rendering
 

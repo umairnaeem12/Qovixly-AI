@@ -6,7 +6,8 @@ export function Footer() {
   const links = [...nav, { href: "/contact", label: "Contact" }];
   return (
     <footer className="container-page">
-      <div className="flex flex-col gap-6 border-t border-line py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+      {/* The right padding keeps the theme toggle clear of the BackToTop button until the page margin is wide enough. */}
+      <div className="flex flex-col gap-6 border-t border-line py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:max-[88rem]:pr-14">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-fg-muted">
           <span>© 2026 {site.name}</span>
           <a href={`mailto:${site.email}`} className="hover:text-fg">{site.email}</a>

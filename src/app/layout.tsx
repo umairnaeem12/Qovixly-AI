@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { site } from "@/content/site";
 import { themeScript } from "@/lib/theme";
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <BackToTop />
         </MotionProvider>
       </body>
     </html>

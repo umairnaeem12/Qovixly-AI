@@ -19,7 +19,7 @@ export function CTA() {
         </BlurIn>
         <BlurIn delay={0.18} className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Button href="/contact">Contact</Button>
-          <Button href={site.bookingUrl} external variant="ghost">Book a call</Button>
+          <Button href={site.bookingUrl} external variant="ghost">WhatsApp</Button>
         </BlurIn>
       </div>
     </section>

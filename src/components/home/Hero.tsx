@@ -2,10 +2,8 @@
 
 import { useRef } from "react";
 import { motion } from "motion/react";
-import { ArrowDown } from "lucide-react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { home, site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
 import { HeroCallouts } from "./HeroCallouts";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -33,18 +31,6 @@ export function Hero() {
           <span className="text-fg-dim">{home.heroLine[1]}</span>
         </h1>
         <p className="mt-3 max-w-4xl text-balance text-[15px] leading-relaxed text-fg-muted">{home.heroSub}</p>
-        <div className="mt-5 flex items-center gap-2">
-          <Button href="/contact" size="sm">
-            Book a discovery call
-          </Button>
-          <a
-            href="#intro"
-            aria-label="Scroll to content"
-            className="grid size-10 place-items-center rounded-xl text-fg-muted ring-1 ring-inset ring-line transition-colors hover:text-fg"
-          >
-            <ArrowDown className="size-4 animate-nudge" />
-          </a>
-        </div>
       </motion.div>
 
       {/* The logo scales to whatever height the copy leaves free */}
@@ -58,8 +44,8 @@ export function Hero() {
             className="relative aspect-square h-[80%] max-h-[440px] max-w-[72vw]"
           >
             <div className="absolute inset-[-25%] animate-glow rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.32),rgba(49,87,255,0.16)_55%,transparent)]" />
-            {/* Sits on the dotted ring drawn by HeroCallouts (1.04 x the logo radius) */}
-            <div className="absolute inset-[-2%] animate-comet motion-reduce:hidden" aria-hidden>
+            {/* Sits on the dotted ring drawn by HeroCallouts (1.04 x the logo radius). Sized by width, as the logo box is not square on phones. */}
+            <div className="absolute left-1/2 top-1/2 aspect-square w-[104%] -translate-x-1/2 -translate-y-1/2 animate-comet motion-reduce:hidden" aria-hidden>
               <div className="qx-comets size-full rounded-full" />
               <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-azure shadow-[0_0_14px_3px_var(--color-azure)]" />
               <span className="absolute bottom-0 left-1/2 size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-cyan shadow-[0_0_14px_3px_var(--color-cyan)]" />

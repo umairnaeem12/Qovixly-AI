@@ -1,15 +1,20 @@
 // Every piece of copy on the site lives here. Edit this file, not the components.
 
+// WhatsApp number: digits only, with country code and no plus sign. While empty, call links go to the contact page.
+const whatsapp: string = "";
+
 export const site = {
   name: "Qovixly AI",
   shortName: "Qovixly",
   tagline: "SaaS Product Engineering Partner",
   description:
     "Qovixly AI helps early-stage B2B SaaS teams ship features, integrations and AI, through fixed-scope sprints with weekly updates.",
-  // TODO: set up this inbox and replace the booking link before launch.
+  // TODO: add the WhatsApp number above before launch.
   url: "https://www.qovixlyai.com",
   email: "hello@qovixlyai.com",
-  bookingUrl: "https://cal.com/qovixly/discovery",
+  bookingUrl: whatsapp
+    ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Hi Qovixly AI, I'd like to book a free 30-minute discovery call.")}`
+    : "/contact",
   linkedin: "https://www.linkedin.com/company/qovixly",
   github: "https://github.com/qovixly",
   location: "Pakistan · Remote-first",
