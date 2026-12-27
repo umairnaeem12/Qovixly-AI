@@ -37,7 +37,7 @@ export default function WorkPage() {
                       <span key={t} className="rounded-full border border-line px-3 py-1 text-xs text-fg-muted">{t}</span>
                     ))}
                   </div>
-                  <span className="mt-8 hidden font-brand text-7xl text-fg/[0.05] lg:block">0{i + 1}</span>
+                  <span aria-hidden data-n={`0${i + 1}`} className="mt-8 hidden font-brand text-7xl text-fg/[0.05] before:content-[attr(data-n)] lg:block" />
                 </div>
                 <dl className="space-y-7">
                   <div>

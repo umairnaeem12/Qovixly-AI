@@ -30,23 +30,23 @@ export function Intro() {
           />
 
           <BlurIn delay={0.1} className="mt-16 sm:mt-20">
-            <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {home.intro.facts.map((f, i) => {
                 const Icon = factIcons[f.icon];
                 return (
-                  <div key={f.title} className="group bg-ink-950 p-6 transition-colors duration-300 hover:bg-ink-900 sm:p-8">
+                  <li key={f.title} className="group bg-ink-950 p-6 transition-colors duration-300 hover:bg-ink-900 sm:p-8">
                     <div className="flex items-center justify-between">
                       <span className="grid size-10 place-items-center rounded-xl bg-cyan/10 text-cyan ring-1 ring-inset ring-cyan/20">
                         <Icon className="size-[18px]" />
                       </span>
                       <span className="font-mono text-xs text-fg-dim">0{i + 1}</span>
                     </div>
-                    <dt className="mt-6 text-lg font-semibold tracking-tight">{f.title}</dt>
-                    <dd className="mt-2 text-[15px] leading-relaxed text-fg-muted">{f.text}</dd>
-                  </div>
+                    <p className="mt-6 text-lg font-semibold tracking-tight">{f.title}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{f.text}</p>
+                  </li>
                 );
               })}
-            </dl>
+            </ul>
           </BlurIn>
 
           <BlurIn delay={0.15} className="mt-8">

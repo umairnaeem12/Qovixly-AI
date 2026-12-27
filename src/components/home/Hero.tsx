@@ -25,7 +25,8 @@ export function Hero() {
           </span>
           {site.availability}
         </p>
-        <h1 className="mt-3 text-balance text-[min(6.6vw,1.75rem)] sm:text-[clamp(1.75rem,min(3.4vw,5.6svh),3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+        {/* No wrapping: a third line appearing when the web font loads would push the logo down */}
+        <h1 className="mt-3 whitespace-nowrap text-[min(5.9vw,1.75rem)] sm:text-[clamp(1.75rem,min(3.4vw,5.6svh),3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
           {home.heroLine[0]}
           <br />
           <span className="text-fg-dim">{home.heroLine[1]}</span>

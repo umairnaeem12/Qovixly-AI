@@ -218,15 +218,15 @@ function PanelBody({ c }: { c: Callout }) {
       );
     case "steps":
       return (
-        <div className="mt-4">
-          <ol className="relative grid grid-cols-4">
-            <span className="absolute left-[12.5%] right-[12.5%] top-[5px] h-px bg-line-strong" />
-            <motion.span
-              className="absolute left-[12.5%] top-[5px] h-px bg-brand-gradient"
-              initial={{ width: 0 }}
-              animate={{ width: `${(c.active / (c.steps.length - 1)) * 75}%` }}
-              transition={{ duration: 1.2, delay: 1.6, ease }}
-            />
+        <div className="relative mt-4">
+          <span className="absolute left-[12.5%] right-[12.5%] top-[5px] h-px bg-line-strong" />
+          <motion.span
+            className="absolute left-[12.5%] top-[5px] h-px bg-brand-gradient"
+            initial={{ width: 0 }}
+            animate={{ width: `${(c.active / (c.steps.length - 1)) * 75}%` }}
+            transition={{ duration: 1.2, delay: 1.6, ease }}
+          />
+          <ol className="grid grid-cols-4">
             {c.steps.map((s, i) => (
               <li key={s} className="relative flex flex-col items-center gap-2">
                 <span

@@ -15,20 +15,24 @@ export function ScrollText({ text, className = "", as: Tag = "p" }: Props) {
   if (reduce) return <Tag className={className}>{text}</Tag>;
 
   return (
-    <Tag ref={ref} className={className} aria-label={text}>
-      {words.map((w, i) => (
-        <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-          {w}
-        </Word>
-      ))}
+    <Tag ref={ref} className={`relative ${className}`}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {words.map((w, i) => (
+          <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+            {w}
+          </Word>
+        ))}
+      </span>
     </Tag>
   );
 }
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  // 0.45 keeps unread words at 3:1 contrast in both themes.
+  const opacity = useTransform(progress, range, [0.45, 1]);
   return (
-    <motion.span aria-hidden style={{ opacity }} className="mr-[0.24em] inline-block">
+    <motion.span style={{ opacity }} className="mr-[0.24em] inline-block">
       {children}
     </motion.span>
   );

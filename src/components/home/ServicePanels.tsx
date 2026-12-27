@@ -69,9 +69,9 @@ function Card({ service, i, n, progress }: CardProps) {
               <p className="font-mono text-sm text-fg/75">
                 {service.index} <span className="text-fg/50">· {service.duration}</span>
               </p>
-              <h3 className="mt-3 max-w-[18ch] text-balance text-[1.6rem] sm:mt-4 sm:max-w-[13ch] sm:text-[clamp(2rem,3.6vw,3.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+              <h2 className="mt-3 max-w-[18ch] text-balance text-[1.6rem] sm:mt-4 sm:max-w-[13ch] sm:text-[clamp(2rem,3.6vw,3.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
                 {service.name}
-              </h3>
+              </h2>
 
               <div className="mt-4 sm:mt-6">
                 <p className="max-w-md text-[15px] sm:text-[17px] leading-relaxed text-fg/75">{service.summary}</p>

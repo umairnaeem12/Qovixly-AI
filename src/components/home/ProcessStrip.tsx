@@ -59,8 +59,8 @@ export function ProcessStrip() {
                 <p className="mb-6 mt-2 max-w-sm text-[15px] leading-relaxed text-fg-muted">{s.body}</p>
                 <div
                   aria-hidden
-                  className={`h-[188px] max-w-sm rounded-2xl border bg-ink-900 p-5 transition-[opacity,translate,border-color] duration-700 ease-out-expo lg:mt-auto lg:max-w-none ${
-                    lit ? "border-line-strong opacity-100" : "translate-y-3 border-line opacity-40"
+                  className={`h-[188px] max-w-sm rounded-2xl border bg-ink-900 p-5 transition-[filter,translate,border-color] duration-700 ease-out-expo lg:mt-auto lg:max-w-none ${
+                    lit ? "border-line-strong" : "translate-y-3 border-line grayscale"
                   }`}
                 >
                   {Preview && <Preview />}

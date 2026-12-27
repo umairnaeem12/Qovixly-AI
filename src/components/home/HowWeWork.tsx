@@ -191,16 +191,19 @@ function ReleaseRoute() {
               />
             </li>
             {r.stops.map(({ label, Icon, you }, i) => (
-              <motion.li key={label} variants={stop} custom={half * 3 + i} className="relative flex flex-col items-center gap-3 px-1 text-center">
-                <span
+              <li key={label} className="relative flex flex-col items-center gap-3 px-1 text-center">
+                {/* Only the icon fades in, so the label is readable from the start */}
+                <motion.span
+                  variants={stop}
+                  custom={half * 3 + i}
                   className={`grid size-12 place-items-center rounded-full border ${
                     you ? "border-transparent bg-brand-gradient text-white shadow-[0_0_28px_-4px_var(--azure)]" : "border-line-strong bg-ink-950 text-cyan"
                   }`}
                 >
                   <Icon className="size-5" />
-                </span>
+                </motion.span>
                 <span className={`text-[13px] leading-snug ${you ? "font-medium text-fg" : "text-fg-muted"}`}>{label}</span>
-              </motion.li>
+              </li>
             ))}
           </ol>
         </div>
