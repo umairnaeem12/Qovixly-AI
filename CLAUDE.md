@@ -25,13 +25,14 @@ Marketing site for Qovixly AI, a B2B SaaS engineering agency. Next.js 16 App Rou
 
 `src/content/site.ts` holds nearly all copy, plus the types and flags that drive rendering. Change copy there first. Exceptions that live inline: page metadata and `PageHero` text in each `src/app/*/page.tsx`, and the option lists in `ContactForm.tsx`.
 
-- `site.showPrices` switches service panels between `priceFrom` and the generic `pricing` label.
+- `site.showPrices` switches both `ServicePanels` and the `Pricing` section between `priceFrom` and the generic `pricing` label.
 - `testimonials` is intentionally empty, and the section renders nothing until it has entries. Add only genuine, permitted quotes.
 - `engagements` are illustrative and labelled as examples on the Work page. Keep that labelling until real case studies replace them.
 - `studio.locations[].status` stays `"planned"` until the company is registered there.
 - Order matters in places: `heroCallouts` reads `services[0..3]`, and the Services page shows `faqs.slice(1, 5)`.
 - String keys such as `icon` and `preview` are resolved by the consuming component. A new tech logo must be registered in `src/components/ui/TechIcon.tsx`, otherwise it silently falls back to a generic glyph.
-- `TODO` comments mark what is still missing, such as the WhatsApp number behind `site.bookingUrl`.
+- `site.bookingUrl` is built from the `whatsapp` constant at the top of the file. While that is empty, every booking link, including the "WhatsApp" button in `CTA.tsx`, opens `/contact` in a new tab.
+- `services[].slug` doubles as the anchor id on `/services`, which the home `ServiceExplorer` links to.
 
 ### Rendering
 
@@ -55,6 +56,11 @@ There is no Tailwind config file. Tokens, animations and custom utilities (`cont
 
 - `PageLoader` covers the page from the server HTML until `src/app/template.tsx` resolves the `pageReady` promise in `src/lib/pageReady.ts`. If that signal is removed, visitors wait for the 30s CSS failsafe in `globals.css`.
 - The home `ServiceExplorer` pins and steps through services on scroll. Its breakpoint is defined twice, as the `pin:` variant in `globals.css` and `PIN_QUERY` in the component, so change them together.
+- `ServicePanels` on `/services` is a scroll-driven stack of pinned cards from `lg` up and a plain list below it. Check both layouts when editing it.
+
+### Logo
+
+`LogoMark.tsx` draws the mark as SVG strokes traced from `public/qovixly-logo-full.jpg`, coloured by the `--logo-*` tokens. `src/app/icon.svg` repeats the same paths with fixed colours and `opengraph-image.jpg` is a static image, so a logo change means updating all three.
 
 ### Contact flow
 

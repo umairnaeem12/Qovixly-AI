@@ -5,6 +5,7 @@ import { accent } from "@/components/ui/accent";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTA } from "@/components/home/CTA";
+import { Founder } from "@/components/pages/Founder";
 import { notList, site, team } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -45,6 +46,8 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      <Founder />
 
       <section className="py-20 sm:py-28">
         <div className="container-page">

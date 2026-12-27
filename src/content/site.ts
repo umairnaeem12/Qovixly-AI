@@ -405,6 +405,31 @@ export const engagements = [
 // Add genuine, permitted quotes here. The section stays hidden until this has entries.
 export const testimonials: { quote: string; name: string; role: string; company: string }[] = [];
 
+// Founder profile on the About page. The photo is src/content/founder.jpg.
+export const founder = {
+  name: "Muhammad Ahmad",
+  role: "Technical Founder",
+  bio: [
+    "Muhammad Ahmad is a hands-on engineer who works across the whole product, from interface and API to the database behind them.",
+    "That includes building AI into SaaS products: assistants that answer from your own docs, and agents that call your APIs and hand off to a person when it matters.",
+  ],
+  focus: [
+    { title: "Product engineering", text: "Features, dashboards and APIs for live SaaS products." },
+    { title: "AI & agents", text: "LLM features, RAG search and multi-agent workflows." },
+    { title: "Technical direction", text: "Architecture, scope and trade-offs in plain language." },
+  ],
+  skills: [
+    { label: "React", icon: "react" },
+    { label: "Next.js", icon: "nextjs" },
+    { label: "Node.js", icon: "node" },
+    { label: "PostgreSQL", icon: "postgres" },
+    { label: "MongoDB", icon: "mongodb" },
+    { label: "LLM APIs", icon: "llm" },
+    { label: "RAG", icon: "vector" },
+    { label: "AI agents", icon: "agent" },
+  ],
+} as const;
+
 export const team = [
   { stage: "Now", title: "Direct access", body: "You talk directly to the person doing the work." },
   { stage: "Bench", title: "Vetted specialists", body: "Design, QA and DevOps experts added only when a project needs them." },
