@@ -212,6 +212,9 @@ export type Service = {
   bestFor: string;
   pricing: string;
   priceFrom: string;
+  // Pricing section only: what the client receives, and what moves the quote.
+  deliverables: string[];
+  priceDependsOn: string;
   icon: "audit" | "sprint" | "integration" | "partner";
 };
 
@@ -227,6 +230,8 @@ export const services: Service[] = [
     bestFor: "Before committing to bigger work",
     pricing: "Fixed price",
     priceFrom: "$150",
+    deliverables: ["One agreed area reviewed", "Written findings", "Fix list ranked by priority", "Estimate for each fix"],
+    priceDependsOn: "Codebase size and the areas reviewed",
     icon: "audit",
   },
   {
@@ -240,6 +245,8 @@ export const services: Service[] = [
     bestFor: "Teams with a growing backlog",
     pricing: "Fixed price after backlog review",
     priceFrom: "$500",
+    deliverables: ["Agreed list of fixes and features", "Weekly demos on staging", "QA before each release", "Release notes and handover"],
+    priceDependsOn: "Number and size of backlog items",
     icon: "sprint",
   },
   {
@@ -253,6 +260,8 @@ export const services: Service[] = [
     bestFor: "A defined feature or integration",
     pricing: "Priced per milestone",
     priceFrom: "$1,000",
+    deliverables: ["Scope split into milestones", "Price agreed per milestone", "Demo and approval at each stage", "Docs and handover"],
+    priceDependsOn: "Complexity, integrations and risk",
     icon: "integration",
   },
   {
@@ -266,6 +275,8 @@ export const services: Service[] = [
     bestFor: "Ongoing roadmap work",
     pricing: "Monthly retainer",
     priceFrom: "$800/mo",
+    deliverables: ["Agreed monthly capacity", "Agreed response window", "Planning and code reviews", "Fixes and release support"],
+    priceDependsOn: "Monthly capacity and response window",
     icon: "partner",
   },
 ];
@@ -308,6 +319,25 @@ export const terms = {
     note: "New requests are agreed before we build.",
   },
 } as const;
+
+// Detail under the price cards. The payment examples are worked out from terms.payment and each priceFrom.
+export const priceBreakdown = [
+  {
+    kind: "included",
+    title: "Included in every build",
+    items: ["Written scope and milestones", "Code review and QA", "Weekly updates and staging demos", "Release notes and handover docs"],
+  },
+  {
+    kind: "factors",
+    title: "What changes the price",
+    items: ["Number of features and screens", "Third-party integrations", "State of the existing code", "Data migration and release risk"],
+  },
+  {
+    kind: "separate",
+    title: "Not part of the price",
+    items: ["Hosting and cloud bills", "AI model and API usage fees", "Paid tools and licences", "New requests outside the agreed scope"],
+  },
+] as const;
 
 export const processStages = [
   { n: "01", title: "Onboarding", activity: "Agreement, access, contacts and communication rules.", output: "Kickoff notes & access checklist" },
